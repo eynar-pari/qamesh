@@ -13,7 +13,8 @@ export default function HomePage() {
   const router = useRouter()
   const [url, setUrl] = useState('')
   const [budget, setBudget] = useState(1.0)
-  const [mode, setMode] = useState<'mock' | 'real'>('mock')
+  const forceReal = process.env.NEXT_PUBLIC_FORCE_REAL === 'true'
+  const [mode, setMode] = useState<'mock' | 'real'>(forceReal ? 'real' : 'mock')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -107,17 +108,17 @@ export default function HomePage() {
         {/* Payment mode */}
         <label className="block text-xs text-slate-400 mb-2 uppercase tracking-wider">Payment mode</label>
         <div className="flex gap-2 mb-6">
-          {(['mock', 'real'] as const).map(m => (
+          {(forceReal ? ['real'] : ['mock', 'real'] as const).map(m => (
             <button
               key={m}
-              onClick={() => setMode(m)}
+              onClick={() => !forceReal && setMode(m as 'mock' | 'real')}
               className={`flex-1 py-2 rounded-lg text-sm font-medium border transition-all ${
                 mode === m
                   ? m === 'real'
                     ? 'bg-green-500/20 border-green-500/50 text-green-400'
                     : 'bg-blue-500/20 border-blue-500/50 text-blue-400'
                   : 'bg-transparent border-[#1e1e2e] text-slate-500 hover:border-slate-600'
-              }`}
+              } ${forceReal ? 'cursor-default' : ''}`}
             >
               {m === 'mock' ? 'Mock (local)' : 'Real (Arc Testnet)'}
             </button>
