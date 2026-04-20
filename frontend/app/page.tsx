@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { AGENT_META } from '@/lib/types'
 
 const PRESETS = [
-  { label: 'Demo App (local)', url: 'http://localhost:3001/pages/index.html' },
+  { label: 'Sauce Demo (e-commerce)', url: 'https://www.saucedemo.com/' },
   { label: 'Example', url: 'https://example.com' },
 ]
 
