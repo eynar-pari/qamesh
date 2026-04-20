@@ -4,7 +4,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:9001/:path*',
+        destination: 'https://qamesh-backend-ckys3k6osq-uc.a.run.app/:path*',
       },
     ]
   },
