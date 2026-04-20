@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.db
+.env
+frontend/
+tests/
+demo_app/
+.git
+*.md

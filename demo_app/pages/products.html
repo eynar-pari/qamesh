@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Productos — ShopDemo</title>
+  <!-- BUG: Sin descripcion meta para SEO -->
+</head>
+<body>
+
+<h1>Catalogo de Productos</h1>
+
+<!-- BUG: Tabla sin encabezados accesibles (scope) -->
+<table>
+  <tr>
+    <td>Producto</td>
+    <td>Precio</td>
+    <td>Stock</td>
+    <td>Accion</td>
+  </tr>
+  <!-- BUG LOGICO: Producto disponible con stock negativo -->
+  <tr>
+    <td>Producto A</td>
+    <td>$99</td>
+    <td>-5</td>
+    <td><button>Comprar</button></td>
+  </tr>
+  <!-- BUG LOGICO: Producto con precio $0 en venta activa -->
+  <tr>
+    <td>Producto C Premium</td>
+    <td>$0.00</td>
+    <td>100</td>
+    <td><button>Comprar</button></td>
+  </tr>
+  <!-- BUG LOGICO: Descuento mayor al precio original -->
+  <tr>
+    <td>Producto D</td>
+    <td><s>$50</s> $75 (50% OFF)</td>  <!-- precio con descuento mayor al original -->
+    <td>20</td>
+    <td><button>Comprar</button></td>
+  </tr>
+</table>
+
+<!-- BUG: Imagenes de productos sin alt -->
+<img src="/public/product-a.jpg">
+<img src="/public/product-b.jpg">
+<img src="/public/product-c-missing.jpg">  <!-- imagen rota -->
+
+<!-- BUG: Boton sin texto accesible -->
+<button><img src="/public/cart-icon.png"></button>
+
+<!-- BUG: Script que tarda 3 segundos bloqueando el render -->
+<script>
+  const start = Date.now();
+  while (Date.now() - start < 500) {} // bloqueo sincrono
+</script>
+
+</body>
+</html>

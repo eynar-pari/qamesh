@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login — ShopDemo</title>
+  <!-- BUG: Sin CSRF token en el formulario -->
+</head>
+<body>
+
+<h1>Iniciar Sesion</h1>
+
+<!-- BUG: Formulario sin action definido -->
+<!-- BUG: Sin CSRF token oculto -->
+<!-- BUG: Password en texto plano visible en URL (method GET) -->
+<form method="GET">
+  <label>Email</label>
+  <!-- BUG: Input sin type="email" ni validacion -->
+  <input name="email" placeholder="tu@email.com">
+
+  <!-- BUG: Password con autocomplete="on" -->
+  <input name="password" type="password" autocomplete="on">
+
+  <button type="submit">Entrar</button>
+</form>
+
+<!-- BUG: Link de recuperacion roto -->
+<a href="/pages/reset-password-broken.html">Olvide mi contrasena</a>
+
+<!-- BUG: XSS reflejado — el parametro ?error= se imprime sin escapar -->
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = params.get('error');
+  if (error) {
+    document.write('<p style="color:red">' + error + '</p>'); // XSS
+  }
+</script>
+
+</body>
+</html>

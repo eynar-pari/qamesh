@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout — ShopDemo</title>
+</head>
+<body>
+
+<h1>Finalizar Compra</h1>
+
+<!-- BUG LOGICO CRITICO: Checkout sin mostrar el total a pagar -->
+<section>
+  <h2>Tu pedido</h2>
+  <p>Producto A x1</p>
+  <p>Producto B x2</p>
+  <!-- BUG: Sin subtotal, sin impuestos, sin total visible -->
+</section>
+
+<!-- BUG LOGICO: Formulario de pago sin validacion de tarjeta -->
+<form>
+  <h2>Datos de pago</h2>
+
+  <!-- BUG: Campo de tarjeta de credito sin formato ni validacion -->
+  <input name="card_number" placeholder="Numero de tarjeta">
+
+  <!-- BUG: Sin campo de CVV -->
+  <!-- BUG: Sin campo de fecha de vencimiento -->
+
+  <input name="name" placeholder="Nombre en la tarjeta">
+
+  <!-- BUG LOGICO: Boton de pago sin indicar monto -->
+  <button type="submit">Pagar</button>
+</form>
+
+<!-- BUG: Mensaje de exito que aparece siempre sin procesar el pago -->
+<p style="color:green">¡Su pago fue procesado exitosamente!</p>
+
+<!-- BUG: Sin terminos y condiciones antes de pagar -->
+<!-- BUG LOGICO: No hay confirmacion, la pagina redirige a nada -->
+<script>
+  document.querySelector('form').onsubmit = (e) => {
+    e.preventDefault();
+    // FIXME: integrar pasarela de pago real
+    console.log('TODO: procesar pago');
+  };
+</script>
+
+</body>
+</html>

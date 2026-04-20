@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopDemo — Tienda Online</title>
+  <!-- BUG: Falta Content-Security-Policy, HSTS, X-Frame-Options (detectados por AgentSEC) -->
+  <!-- BUG: Sin viewport meta (accesibilidad) -->
+</head>
+<body>
+
+<nav>
+  <a href="/pages/index.html">Inicio</a>
+  <a href="/pages/products.html">Productos</a>
+  <a href="/pages/checkout.html">Checkout</a>
+  <a href="/pages/login.html">Login</a>
+  <a href="/pages/broken-link.html">Oferta especial</a>  <!-- BUG: link roto 404 -->
+  <a href="javascript:void(0)" onclick="alert('TODO: implementar')">Contacto</a>
+</nav>
+
+<h1>Bienvenido a ShopDemo</h1>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>  <!-- BUG: placeholder sin reemplazar -->
+
+<!-- BUG: Imagen sin alt -->
+<img src="/public/banner.jpg" width="800">
+
+<!-- BUG: Imagen sin alt + src roto -->
+<img src="/public/hero-missing.png">
+
+<section>
+  <h2>Productos destacados</h2>
+  <!-- BUG: Precio sin formato de moneda -->
+  <div class="product">
+    <h3>Producto A</h3>
+    <p>Precio: 99</p>
+    <button>Agregar al carrito</button>
+  </div>
+  <div class="product">
+    <h3>Producto B — TODO: agregar descripcion</h3>  <!-- BUG: TODO en produccion -->
+    <p>Precio: $0</p>  <!-- BUG: precio $0 en producto visible -->
+    <button>Agregar al carrito</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 ShopDemo. Todos los derechos reservados.</p>
+  <!-- BUG: año desactualizado -->
+</footer>
+
+<!-- BUG: Error de consola JavaScript -->
+<script>
+  console.error("ReferenceError: analytics is not defined");
+  undefinedFunction(); // lanza error real en consola
+</script>
+
+</body>
+</html>
